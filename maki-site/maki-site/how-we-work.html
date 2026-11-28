@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Studieprojekt: siden skal ikke vises i Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>How we work – Maki A/S</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/maki-logo.svg" alt="Maki – til forsiden">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle__label" aria-label="Åbn menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="site-nav" aria-label="Hovedmenu">
+      <ul>
+        <li><a href="how-we-work.html" aria-current="page">How we work</a></li>
+        <li><a href="index.html#cases">Brands</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#" class="btn btn--white">Webshop</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hwp-hero section">
+      <div class="hwp-hero__text">
+        <p class="eyebrow eyebrow--red">How we work</p>
+        <h1>From factory to the Nordic toy shelf.</h1>
+        <p class="hwp-hero__lead">Sales, marketing and logistics under one roof. You get one partner, one brand manager and a plan for each of the four Nordic markets.</p>
+        <a href="index.html#contact" class="btn btn--red">Become a brand partner</a>
+
+        <!-- Genveje til sektionerne længere nede -->
+        <nav class="jump-links" aria-label="På denne side">
+          <a href="#disciplines">Our four disciplines</a>
+          <a href="#markets">Four markets</a>
+          <a href="#getting-started">Getting started</a>
+          <a href="#cases">Brand cases</a>
+        </nav>
+      </div>
+      <div class="hwp-hero__image">
+        <img src="assets/hww-warehouse.jpg" alt="En lang gang i Makis lager med legetøj på begge sider">
+      </div>
+    </section>
+
+    <!-- ============ NØGLETAL ============ -->
+    <section class="hwp-numbers" aria-label="Maki in numbers">
+      <ul class="numbers__list section">
+        <li><strong>6,000+</strong> stores and webshops in the Nordics</li>
+        <li><strong>60+</strong> international brands</li>
+        <li><strong>30+</strong> years of experience, since 1995</li>
+        <li><strong>4</strong> Nordic markets, one team</li>
+      </ul>
+    </section>
+
+    <!-- ============ FIRE DISCIPLINER (faner med CSS) ============ -->
+    <section class="disciplines section" id="disciplines">
+      <input type="radio" name="discipline" id="d-plan" checked>
+      <input type="radio" name="discipline" id="d-sales">
+      <input type="radio" name="discipline" id="d-marketing">
+      <input type="radio" name="discipline" id="d-logistics">
+
+      <div class="section__head">
+        <div>
+          <p class="eyebrow eyebrow--red">Our four disciplines</p>
+          <h2>Four disciplines. One team around your brand.</h2>
+        </div>
+        <p class="section__intro">Every Nordic market is different. We adapt to your brand – and to each country.</p>
+      </div>
+
+      <div class="disciplines__grid">
+        <div class="disciplines__tabs">
+          <label for="d-plan"><span class="num">01</span><span><small>Plan</small>A market plan for your brand</span></label>
+          <label for="d-sales"><span class="num">02</span><span><small>Sales</small>Into the right stores</span></label>
+          <label for="d-marketing"><span class="num">03</span><span><small>Marketing</small>Seen where families shop</span></label>
+          <label for="d-logistics"><span class="num">04</span><span><small>Logistics</small>On the shelf, on time</span></label>
+        </div>
+
+        <div class="discipline discipline--plan">
+          <img src="assets/hww-plan.jpg" alt="Makis team præsenterer en plan i showroomet">
+          <div class="discipline__body">
+            <p class="eyebrow eyebrow--red">01 · Plan</p>
+            <h3>A market plan for your brand</h3>
+            <p>Big or small, you get your own brand manager – one person who knows your brand. Together we map assortment, pricing and timing for Denmark, Norway, Sweden and Finland.</p>
+            <ul class="arrow-list">
+              <li>One brand manager as your fixed contact</li>
+              <li>A plan per market – assortment, pricing, timing</li>
+              <li>A few brands, real focus – not hundreds</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="discipline discipline--sales">
+          <img src="assets/hww-sales.jpg" alt="Makis team og partnere i Schleich-showroomet">
+          <div class="discipline__body">
+            <p class="eyebrow eyebrow--red">02 · Sales</p>
+            <h3>Into the right stores</h3>
+            <p>Our salespeople in each country know the local buyers. They bring your brand to chains, independent toy stores and webshops – and pick the ones that fit your brand.</p>
+            <ul class="arrow-list">
+              <li>6,000+ stores and webshops in the Nordics</li>
+              <li>30+ salespeople across the four countries</li>
+              <li>Stores picked to fit your brand</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="discipline discipline--marketing">
+          <img src="assets/hww-marketing.jpg" alt="Stitch-lykkehjul i en BR-butik">
+          <div class="discipline__body">
+            <p class="eyebrow eyebrow--red">03 · Marketing</p>
+            <h3>Seen where families shop</h3>
+            <p>Our marketing team in Denmark plans launches, campaigns and in-store activation for all four markets. Every text is translated and checked locally before it goes out.</p>
+            <ul class="outline-chips">
+              <li>TVCs</li><li>SoMe kits</li><li>Influencers</li><li>Retail media</li>
+              <li>Shop-in-shops</li><li>Events</li><li>Catalogues</li><li>Competitions</li>
+            </ul>
+            <ul class="arrow-list">
+              <li>One marketing team for the whole Nordics</li>
+              <li>3,000+ customer campaigns in 2025</li>
+              <li>Texts translated and checked in each country</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="discipline discipline--logistics">
+          <img src="assets/hww-logistics.jpg" alt="Lastbiler klar til at køre fra Makis lager">
+          <div class="discipline__body">
+            <p class="eyebrow eyebrow--red">04 · Logistics</p>
+            <h3>On the shelf, on time</h3>
+            <p>Our own warehouse and AEO-certified customs handling deliver across the Nordics. You ship to one place – we take care of the rest.</p>
+            <ul class="arrow-list">
+              <li>99.86% order accuracy in our own warehouse</li>
+              <li>Same-day delivery</li>
+              <li>AEO-certified customs handling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIRE MARKEDER (faner med CSS) ============ -->
+    <div class="band band--pink">
+      <section class="markets section" id="markets">
+        <input type="radio" name="market" id="m-dk" checked>
+        <input type="radio" name="market" id="m-no">
+        <input type="radio" name="market" id="m-se">
+        <input type="radio" name="market" id="m-fi">
+
+        <div class="section__head">
+          <div>
+            <p class="eyebrow eyebrow--red">A plan per market</p>
+            <h2>Four markets – not one.</h2>
+          </div>
+          <div class="pills">
+            <label for="m-dk">Denmark</label>
+            <label for="m-no">Norway</label>
+            <label for="m-se">Sweden</label>
+            <label for="m-fi">Finland</label>
+          </div>
+        </div>
+
+        <article class="market market--dk">
+          <div class="market__body">
+            <h3>Denmark</h3>
+            <p>Our home market. From Hørning we work with the big chains, the webshops and independent toy stores across Denmark.</p>
+            <p class="market__label">Key retailers</p>
+            <ul class="outline-chips"><li>Salling Group</li><li>Coop</li><li>Coolshop</li><li>Proshop</li><li>Legekæden</li></ul>
+            <dl class="info-boxes">
+              <div><dt>Head office &amp; warehouse</dt><dd>Hørning</dd></div>
+              <div><dt>Stores we reach</dt><dd>6,000+ in the Nordics</dd></div>
+            </dl>
+            <a href="index.html#contact" class="btn btn--dark">Talk to our brand team</a>
+          </div>
+          <img src="assets/map-denmark.png" alt="Kort over Norden med Danmark fremhævet">
+        </article>
+
+        <article class="market market--no">
+          <div class="market__body">
+            <h3>Norway</h3>
+            <p>Our salespeople in Norway visit the toy chains and independent stores – out in the market, close to the buyers.</p>
+            <p class="market__label">Key retailers</p>
+            <ul class="outline-chips"><li>Lekekassen</li><li>Extra Leker</li><li>Ringo</li></ul>
+            <dl class="info-boxes">
+              <div><dt>Our team</dt><dd>Local salespeople</dd></div>
+              <div><dt>Stores we reach</dt><dd>6,000+ in the Nordics</dd></div>
+            </dl>
+            <a href="index.html#contact" class="btn btn--dark">Talk to our brand team</a>
+          </div>
+          <img src="assets/map-norway.png" alt="Kort over Norden med Norge fremhævet">
+        </article>
+
+        <article class="market market--se">
+          <div class="market__body">
+            <h3>Sweden</h3>
+            <p>Our salespeople in Sweden bring your brand to grocery and toy chains and to webshops across the country.</p>
+            <p class="market__label">Key retailers</p>
+            <ul class="outline-chips"><li>ICA</li><li>Lekia</li><li>EKO</li></ul>
+            <dl class="info-boxes">
+              <div><dt>Our team</dt><dd>Local salespeople</dd></div>
+              <div><dt>Stores we reach</dt><dd>6,000+ in the Nordics</dd></div>
+            </dl>
+            <a href="index.html#contact" class="btn btn--dark">Talk to our brand team</a>
+          </div>
+          <img src="assets/map-sweden.png" alt="Kort over Norden med Sverige fremhævet">
+        </article>
+
+        <article class="market market--fi">
+          <div class="market__body">
+            <h3>Finland</h3>
+            <p>Our salespeople in Finland work with hypermarkets, toy stores and webshops across the country.</p>
+            <p class="market__label">Key retailers</p>
+            <ul class="outline-chips"><li>Prisma</li><li>K-Citymarket</li><li>Kärkkäinen</li><li>Verkkokauppa.com</li></ul>
+            <dl class="info-boxes">
+              <div><dt>Our team</dt><dd>Local salespeople</dd></div>
+              <div><dt>Stores we reach</dt><dd>6,000+ in the Nordics</dd></div>
+            </dl>
+            <a href="index.html#contact" class="btn btn--dark">Talk to our brand team</a>
+          </div>
+          <img src="assets/map-finland.png" alt="Kort over Norden med Finland fremhævet">
+        </article>
+      </section>
+    </div>
+
+    <!-- ============ GETTING STARTED (trin med CSS) ============
+         Cirklerne og pilene er <label>s, der vælger den rigtige radioknap -->
+    <div class="band band--grey">
+      <section class="steps section" id="getting-started">
+        <input type="radio" name="step" id="s1" checked>
+        <input type="radio" name="step" id="s2">
+        <input type="radio" name="step" id="s3">
+        <input type="radio" name="step" id="s4">
+
+        <div class="section__head">
+          <div>
+            <p class="eyebrow eyebrow--red">Getting started</p>
+            <h2>What happens when we start together.</h2>
+          </div>
+        </div>
+
+        <div class="steps__nav">
+          <label for="s1"><span>1</span>First meeting</label>
+          <label for="s2"><span>2</span>Your market plan</label>
+          <label for="s3"><span>3</span>Into the stores</label>
+          <label for="s4"><span>4</span>On the shelf</label>
+        </div>
+
+        <div class="step step--1">
+          <div><p class="eyebrow eyebrow--red">Step 1 of 4</p><h3>First meeting</h3><p>We get to know your brand, your products and your goals for the Nordics.</p></div>
+          <div><p class="eyebrow">What we need from you</p><p>A short presentation of your brand and your plans</p></div>
+          <div><p class="eyebrow">Timing</p><p>1–2 weeks</p>
+            <div class="step__arrows"><span class="arrow arrow--off" aria-hidden="true">←</span><label for="s2" class="arrow arrow--next" aria-label="Næste trin">→</label></div>
+          </div>
+        </div>
+        <div class="step step--2">
+          <div><p class="eyebrow eyebrow--red">Step 2 of 4</p><h3>Your market plan</h3><p>Your brand manager builds a plan for each market – assortment, pricing and timing.</p></div>
+          <div><p class="eyebrow">What we need from you</p><p>Product data, prices and your campaign calendar</p></div>
+          <div><p class="eyebrow">Timing</p><p>2–4 weeks</p>
+            <div class="step__arrows"><label for="s1" class="arrow" aria-label="Forrige trin">←</label><label for="s3" class="arrow arrow--next" aria-label="Næste trin">→</label></div>
+          </div>
+        </div>
+        <div class="step step--3">
+          <div><p class="eyebrow eyebrow--red">Step 3 of 4</p><h3>Into the stores</h3><p>Our salespeople present your brand to the right buyers in each country.</p></div>
+          <div><p class="eyebrow">What we need from you</p><p>Samples and sales materials</p></div>
+          <div><p class="eyebrow">Timing</p><p>3–6 months before launch</p>
+            <div class="step__arrows"><label for="s2" class="arrow" aria-label="Forrige trin">←</label><label for="s4" class="arrow arrow--next" aria-label="Næste trin">→</label></div>
+          </div>
+        </div>
+        <div class="step step--4">
+          <div><p class="eyebrow eyebrow--red">Step 4 of 4</p><h3>On the shelf</h3><p>Goods ship from our warehouse, and the campaign goes live in store.</p></div>
+          <div><p class="eyebrow">What we need from you</p><p>Delivery to our warehouse in Hørning</p></div>
+          <div><p class="eyebrow">Timing</p><p>From launch day</p>
+            <div class="step__arrows"><label for="s3" class="arrow" aria-label="Forrige trin">←</label><span class="arrow arrow--next arrow--off" aria-hidden="true">→</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CASES (samme som på forsiden) ============ -->
+    <section class="cases section" id="cases">
+      <input type="radio" name="case" id="case-growing" checked>
+      <input type="radio" name="case" id="case-global">
+
+      <div class="section__head section__head--bottom">
+        <div>
+          <p class="eyebrow eyebrow--red">Big or small – same focus</p>
+          <h2>Two brands. Two very different journeys into the Nordics.</h2>
+          <p class="section__intro">Whether you are a global name or new in Europe, you get a team that knows your brand and each Nordic market.</p>
+        </div>
+        <div class="pills">
+          <label for="case-growing">Growing brand</label>
+          <label for="case-global">Global brand</label>
+        </div>
+      </div>
+
+      <article class="case case--growing">
+        <div class="case__media">
+          <img src="assets/case-momiji.jpg" alt="Momiji-figurer på træstubbe i græsset">
+          <span class="badge">Growing brand</span>
+          <dl class="case__facts">
+            <div><dt>Brand</dt><dd>Momiji</dd></div>
+            <div><dt>From</dt><dd>United Kingdom</dd></div>
+            <div><dt>With Maki since</dt><dd>2026</dd></div>
+          </dl>
+        </div>
+        <div class="case__body">
+          <h3>Momiji: from zero Nordic stores to the shelf in four countries.</h3>
+          <ol class="case__steps">
+            <li><h4>The challenge</h4><p>Brand new in the Nordics. No stores, no awareness among Nordic buyers and no local partner.</p></li>
+            <li><h4>What we did</h4><p>Our brand manager made a launch plan, our salespeople took Momiji to selected toy stores and webshops, and our warehouse in Hørning handled customs and delivery.</p>
+              <ul class="chips"><li>Sales</li><li class="chip--outline">Marketing</li><li>Logistics</li></ul></li>
+            <li><h4>The result</h4><div class="case__results"><p><strong>120</strong> stores in the first year</p><p><strong>4</strong> Nordic markets</p></div></li>
+          </ol>
+          <blockquote>
+            <p>“Maki gave us one plan for four markets – and a team that treats a new brand like a big one.”</p>
+            <cite>Export Manager, Momiji</cite>
+          </blockquote>
+          <div class="case__actions">
+            <a href="#" class="btn btn--dark">Read the full story</a>
+            <a href="index.html#contact" class="link-arrow link-arrow--red">New in the Nordics? Talk to us</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case case--global">
+        <div class="case__media">
+          <img src="assets/case-barbie.jpg" alt="Barbie-opstilling i butik">
+          <span class="badge">Global brand</span>
+          <dl class="case__facts">
+            <div><dt>Brand</dt><dd>Barbie</dd></div>
+            <div><dt>From</dt><dd>USA</dd></div>
+            <div><dt>With Maki since</dt><dd>2012</dd></div>
+          </dl>
+        </div>
+        <div class="case__body">
+          <h3>One campaign. More traffic in 71 K-Citymarket stores.</h3>
+          <ol class="case__steps">
+            <li><h4>The challenge</h4><p>A global brand wanted more families in store during a key season in Finland.</p></li>
+            <li><h4>What we did</h4><p>Our marketing team in Denmark built the campaign, texts were checked in Finland, and our salespeople set it up with K-Citymarket – in store and on social media.</p>
+              <ul class="chips"><li>Sales</li><li>Marketing</li><li>Logistics</li></ul></li>
+            <li><h4>The result</h4><div class="case__results"><p><strong>71</strong> K-Citymarket stores</p><p><strong>67K</strong> organic views, 511 comments</p></div></li>
+          </ol>
+          <blockquote>
+            <p>“The campaign was built in Denmark, but it felt local in every Finnish store.”</p>
+            <cite>Brand Manager Nordics, Barbie</cite>
+          </blockquote>
+          <div class="case__actions">
+            <a href="#" class="btn btn--dark">Read the full story</a>
+            <a href="index.html#contact" class="link-arrow link-arrow--red">Grow your brand with us</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ ANSVARLIGHED ============ -->
+    <section class="responsibility section">
+      <img src="assets/hww-responsibility.jpg" alt="Barn der leger trygt i en legetunnel">
+      <div>
+        <p class="eyebrow eyebrow--red">Responsibility</p>
+        <h2>Safe toys, handled responsibly.</h2>
+        <p>Every toy we bring to the Nordics is checked against EU safety rules before it reaches a shelf. Since 2022 we have been part of UN Global Compact.</p>
+        <ul class="outline-chips"><li>UN Global Compact since 2022</li><li>AEO-certified</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta section">
+      <div class="cta__box">
+        <div>
+          <p class="eyebrow">New supplier</p>
+          <h2>Let's play together.</h2>
+          <p>Tell us about your brand. Our brand team reads every request – you'll hear from a person, not a ticket system.</p>
+        </div>
+        <div class="cta__actions">
+          <a href="index.html#contact" class="btn btn--white">Become a brand partner</a>
+          <a href="index.html#faq" class="link-arrow">Read questions brands ask us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="site-footer__top">
+      <div class="site-footer__address">
+        <img src="assets/maki-logo.svg" alt="Maki" class="site-footer__logo">
+        <p>Maki A/S<br>Nydamsvej 21, 8362 Hørning<br>CVR 18722399</p>
+      </div>
+      <nav aria-label="For brands">
+        <h2>For brands</h2>
+        <ul><li><a href="how-we-work.html">How we work</a></li><li><a href="#cases">Brand cases</a></li><li><a href="index.html#contact">New suppliers</a></li></ul>
+      </nav>
+      <nav aria-label="Support">
+        <h2>Support</h2>
+        <ul><li><a href="#">Become a customer</a></li><li><a href="#">Claims</a></li><li><a href="#">Manuals</a></li></ul>
+      </nav>
+      <nav aria-label="Information">
+        <h2>Information</h2>
+        <ul><li><a href="#">About</a></li><li><a href="#">Jobs</a></li><li><a href="#">Privacy &amp; cookies</a></li></ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>AEO-certified · UN Global Compact since 2022</p>
+      <p class="site-footer__study">Studieprojekt – ikke Makis officielle hjemmeside</p>
+      <div class="site-footer__social">
+        <a href="#" aria-label="Maki på LinkedIn">in</a>
+        <a href="#" aria-label="Maki på Instagram">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

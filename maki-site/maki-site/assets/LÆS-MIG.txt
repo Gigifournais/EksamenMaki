@@ -1,0 +1,8 @@
+Læg billederne fra Figma i denne mappe.
+
+I Figma: gå til siden "Mockups 4.0 – video-hero + tal øverst" og find rammen
+"EXPORT – billeder til koden". Markér alle lag i rammen og klik Export.
+Filnavnene passer allerede til koden.
+
+Filmen skal du selv lægge ind og kalde:  maki-film.mp4
+(komprimér den gerne til under 5 MB først, fx med HandBrake)
