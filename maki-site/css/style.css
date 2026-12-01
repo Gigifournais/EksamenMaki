@@ -1,3 +1,5 @@
+
+
 /* ---------- 1. Variabler ---------- */
 :root {
   /* Farver fra Figma / designmanualen */
@@ -60,20 +62,15 @@ textarea:focus-visible {
 }
 
 
-/* ---------- 3. Scroll: én sektion ad gangen + fade ind ----------
-   scroll-snap får siden til at "lande" på starten af en sektion.
-   "proximity" betyder, at den kun snapper, når man er tæt på,
-   så lange sektioner stadig kan læses i ro. */
+/* ---------- 3. Scroll: sektionerne toner ind ----------
+   Blød scroll, når man klikker på et link til en sektion på siden.
+   scroll-padding-top sørger for, at sektionen ikke gemmer sig under menuen */
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   scroll-padding-top: var(--header-h);
 }
 
-.section,
-.site-footer { scroll-snap-align: start; }
-
-/* Scroll-drevet animation: hver sektion toner ind og glider op,
+/* Scroll-drevet animation: hver sektion toner ind og glider let op,
    når den kommer ind i skærmen. Det er ren CSS (animation-timeline).
    Browsere uden understøttelse viser bare sektionerne normalt. */
 @supports (animation-timeline: view()) {
@@ -85,7 +82,7 @@ html {
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(80px); }
+  from { opacity: 0; transform: translateY(40px); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -1470,7 +1467,7 @@ details ul li::before { content: "– "; }
    Brugere, der har slået animationer fra i deres styresystem,
    får ingen bevægelse: ingen logo-karrusel, ingen fade og stillbillede i stedet for film */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; scroll-snap-type: none; }
+  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after {
