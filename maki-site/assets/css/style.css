@@ -1,0 +1,1484 @@
+/* ---------- 1. Variabler ---------- */
+:root {
+  /* Farver fra Figma / designmanualen */
+  --red: #ac3432;
+  --red-light: #fbe9e8;
+  --pink: #f6e6e5;
+  --dark: #272723;
+  --text: #272723;
+  --muted: #444444;
+  --light-text: #e9e7e7;
+  --grey-bg: #f7f6f4;
+  --line: #e3e1dd;
+  --white: #ffffff;
+
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Siden er designet i 1440 px med 79 px margin.
+     clamp() gør, at målene skalerer ned på mindre skærme */
+  --pad: clamp(20px, 5.5vw, 79px);
+  --max: 1440px;
+  --header-h: 104px;
+  --radius: 24px;
+}
+
+
+/* ---------- 2. Grundopsætning ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* Alle sektioner har samme bredde og margin */
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 60px var(--pad);
+}
+
+/* Synligt fokus til tastaturbrugere */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. Scroll: én sektion ad gangen + fade ind ----------
+   scroll-snap får siden til at "lande" på starten af en sektion.
+   "proximity" betyder, at den kun snapper, når man er tæt på,
+   så lange sektioner stadig kan læses i ro. */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--header-h);
+}
+
+.section,
+.site-footer { scroll-snap-align: start; }
+
+/* Scroll-drevet animation: hver sektion toner ind og glider op,
+   når den kommer ind i skærmen. Det er ren CSS (animation-timeline).
+   Browsere uden understøttelse viser bare sektionerne normalt. */
+@supports (animation-timeline: view()) {
+  .section:not(.hero):not(.hwp-hero) {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(80px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 4. Fælles elementer ---------- */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.eyebrow--red { color: var(--red); font-weight: 600; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 999px;
+  border: 0;
+  font: 700 15px/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--red   { background: var(--red);   color: var(--white); }
+.btn--dark  { background: var(--dark);  color: var(--white); }
+.btn--white { background: var(--white); color: var(--red); padding: 10px 24px; font-size: 14px; }
+
+/* Link med pil efter. Pilen tegnes med ::after */
+.link-arrow {
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+.link-arrow::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 10px;
+  transition: transform 0.2s ease;
+}
+.link-arrow:hover::after { transform: translateX(4px); }
+.link-arrow--red { color: var(--red); }
+
+/* Pill-knapper til faner (I am a og cases) */
+.pills {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--white);
+}
+.pills label {
+  white-space: nowrap;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Radioknapperne bag fanerne skjules visuelt, men kan stadig
+   bruges med tastaturet (piletasterne) */
+.iam input[type="radio"],
+.cases input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Sektionshoved: overskrift til venstre, tekst til højre */
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 64px;
+}
+.section__head h2 {
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  max-width: 760px;
+}
+.section__intro {
+  max-width: 380px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+
+/* ---------- 5. Header og menu ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  height: var(--header-h);
+  background: var(--red);
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: center;
+  width: clamp(200px, 22.8vw, 328px);
+  padding-left: var(--pad);
+  background: var(--white);
+}
+.site-header__logo img { height: 48px; width: auto; }
+
+.site-nav {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: var(--pad);
+}
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.site-nav a:not(.btn) {
+  color: var(--white);
+  font-size: 17px;
+  text-decoration: none;
+  /* Linje under, der vokser frem ved hover */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.site-nav a:not(.btn):hover,
+.site-nav a[aria-current="page"] { background-size: 100% 1px; }
+
+/* Burgermenu skjules på store skærme (vises under 17. Mobil) */
+.nav-toggle,
+.nav-toggle__label { display: none; }
+
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  position: relative;
+  padding-top: 93px;
+  padding-bottom: 80px;
+}
+
+.hero__text { max-width: none; }
+
+.hero h1 {
+  font-size: clamp(44px, 5.56vw, 80px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  max-width: 11em;            /* giver linjeskiftene fra Figma */
+  margin-bottom: 40px;
+}
+.hero h1 strong {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.hero__lead {
+  max-width: 520px;
+  font-size: 20px;
+  color: var(--muted);
+  margin-bottom: 44px;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+
+/* Filmen i bladform.
+   Den ligger i nederste højre hjørne af heroen, så bunden flugter med knapperne.
+   border-radius med to værdier pr. hjørne (vandret / lodret) giver de skæve hjørner:
+   store hjørner øverst til venstre og nederst til højre, små i de to andre.
+   aspect-ratio 16/9 bevarer filmens format, så intet bliver skåret af. */
+.hero__media {
+  position: absolute;
+  right: var(--pad);
+  bottom: 80px;
+  width: 44.5%;
+  aspect-ratio: 16 / 9;
+  border-radius: 22% 3% 22% 3% / 39% 6% 39% 6%;
+  overflow: hidden;
+  background: var(--grey-bg);
+}
+
+.hero__video,
+.hero__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__poster { display: none; }
+
+/* Pauseknap: to streger (pause) eller en trekant (afspil), tegnet med CSS.
+   display: grid + place-items: center placerer ikonet præcis i midten */
+.hero__pause {
+  position: absolute;
+  right: 6%;
+  bottom: 10%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+/* Pause: to lodrette streger lavet med venstre og højre kant */
+.hero__pause-icon {
+  width: 12px;
+  height: 14px;
+  border-left: 4px solid var(--dark);
+  border-right: 4px solid var(--dark);
+}
+/* Afspil: en trekant lavet med kanter. Den flyttes 2 px til højre,
+   fordi en trekant ellers ser ud til at sidde for langt til venstre */
+.hero__pause.is-paused .hero__pause-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent var(--dark);
+  transform: translateX(2px);
+}
+
+
+/* ---------- 7. Nøgletal ---------- */
+.numbers { padding-top: 40px; padding-bottom: 100px; }
+
+.numbers__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.numbers__list li {
+  padding: 0 24px;
+  border-left: 1px solid var(--line);
+  font-size: 16px;
+  color: var(--muted);
+}
+.numbers__list li:first-child { padding-left: 0; border-left: 0; }
+.numbers__list strong {
+  display: block;
+  font-size: clamp(44px, 5.2vw, 75px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+
+/* ---------- 8. I am a ----------
+   Fanerne virker med radioknapper:
+   når en radioknap er :checked, vises det tilhørende panel med ~ (søskende-vælgeren) */
+.iam { padding-top: 0; padding-bottom: 28px; }
+
+.iam__card {
+  position: relative;
+  padding: 56px;
+  border-radius: var(--radius);
+  background: var(--grey-bg);
+}
+
+.iam__top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.iam__label { font-size: 28px; }
+
+.iam__panel {
+  display: none;
+  grid-template-columns: 1fr 350px;
+  gap: 60px;
+  align-items: start;
+}
+.iam__panel h2 {
+  font-size: clamp(28px, 2.6vw, 37px);
+  font-weight: 400;
+  line-height: 1.15;
+  max-width: 780px;
+  margin-bottom: 20px;
+}
+.iam__panel p { font-size: 16px; color: var(--muted); max-width: 560px; }
+
+.iam__links { display: grid; gap: 14px; }
+
+/* Vis det valgte panel */
+#iam-brand:checked     ~ .iam__panel--brand,
+#iam-retailer:checked  ~ .iam__panel--retailer,
+#iam-candidate:checked ~ .iam__panel--candidate {
+  display: grid;
+  animation: fade 0.4s ease;
+}
+
+/* Markér den valgte fane */
+#iam-brand:checked     ~ .iam__top label[for="iam-brand"],
+#iam-retailer:checked  ~ .iam__top label[for="iam-retailer"],
+#iam-candidate:checked ~ .iam__top label[for="iam-candidate"] {
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* Fokus på fanen, når man bruger tastaturet */
+#iam-brand:focus-visible     ~ .iam__top label[for="iam-brand"],
+#iam-retailer:focus-visible  ~ .iam__top label[for="iam-retailer"],
+#iam-candidate:focus-visible ~ .iam__top label[for="iam-candidate"] {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hvide link-kort med pil */
+.card-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.card-link::after { content: "→"; color: var(--red); }
+.card-link:hover { transform: translateX(4px); }
+.card-link--red {
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+}
+.card-link--red::after { color: var(--white); }
+
+
+/* ---------- 9. Logoer ----------
+   Listen er dobbelt så lang som nødvendigt (logoerne står to gange).
+   Animationen flytter den -50 %, og så starter den forfra uden hop. */
+.logos {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 120px;
+}
+.logos__title {
+  max-width: var(--max);
+  margin: 0 auto 20px;
+  padding: 0 var(--pad);
+}
+
+.logos__viewport {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  /* Logoerne toner ud i kanterne */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logos__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.logos__viewport:hover .logos__track { animation-play-state: paused; }
+
+.logos__track li {
+  display: grid;
+  place-items: center;
+  width: 235px;
+  height: 104px;
+  border-right: 1px solid var(--line);
+}
+.logos__track img {
+  max-width: 150px;
+  max-height: 60px;
+  width: auto;
+  height: auto;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+
+/* ---------- 10. How we work (mørk sektion) ----------
+   Baggrunden går i fuld bredde med box-shadow, mens indholdet bliver i 1440 px */
+.section--dark {
+  padding-top: 118px;
+  padding-bottom: 118px;
+  background: var(--dark);
+  box-shadow: 0 0 0 100vmax var(--dark);
+  clip-path: inset(0 -100vmax);
+  color: var(--white);
+}
+.section--dark .eyebrow { color: var(--pink); }
+.section--dark .section__head h2 { font-size: clamp(38px, 4.2vw, 60px); }
+.section--dark .section__intro { color: var(--light-text); font-size: 16px; }
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.how__steps li {
+  padding-top: 24px;
+  border-top: 2px solid var(--red);
+}
+.how__label {
+  display: block;
+  font-size: 14px;
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+.how__steps h3 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.how__steps p { font-size: 16px; color: var(--light-text); }
+
+
+/* ---------- 11. Seen on Nordic shelves ----------
+   Billederne ligger på én række, man kan scrolle vandret.
+   scroll-snap får hvert billede til at lande pænt i venstre side. */
+.shelves { padding-right: 0; }
+.shelves .section__head { padding-right: var(--pad); }
+
+.shelves__list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+  padding-right: var(--pad);
+  scrollbar-width: thin;
+}
+.shelves__list li {
+  position: relative;
+  flex: 0 0 290px;
+  height: 362px;
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.shelves__list img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.shelves__list li:hover img { transform: scale(1.05); }
+
+.tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ---------- 12. Cases ---------- */
+.cases { position: relative; padding-top: 120px; }
+
+.cases .section__head h2 {
+  font-size: clamp(38px, 4.45vw, 64px);
+  max-width: 800px;
+  margin-bottom: 24px;
+}
+.cases .section__intro { max-width: 600px; font-size: 19px; }
+.cases .pills { background: var(--grey-bg); }
+
+.case {
+  display: none;
+  grid-template-columns: 47% 1fr;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--grey-bg);
+}
+
+/* Vis den valgte case og markér fanen */
+#case-growing:checked ~ .case--growing,
+#case-global:checked  ~ .case--global {
+  display: grid;
+  animation: fade 0.4s ease;
+}
+#case-growing:checked ~ .section__head label[for="case-growing"],
+#case-global:checked  ~ .section__head label[for="case-global"] {
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+}
+#case-growing:focus-visible ~ .section__head label[for="case-growing"],
+#case-global:focus-visible  ~ .section__head label[for="case-global"] {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.case__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.case__media img {
+  flex: 1;
+  width: 100%;
+  min-height: 500px;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.case__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 24px 32px;
+  background: var(--dark);
+  color: var(--white);
+}
+.case__facts dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--light-text);
+}
+.case__facts dd {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.case__body { padding: 56px 60px; }
+.case__body h3 {
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 40px;
+}
+
+/* Nummererede trin. Tallene laves med en CSS-tæller */
+.case__steps { counter-reset: step; }
+.case__steps > li {
+  position: relative;
+  padding-left: 60px;
+  margin-bottom: 28px;
+  counter-increment: step;
+}
+.case__steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--red-light);
+  color: var(--red);
+  font-weight: 700;
+}
+.case__steps > li:last-child::before {
+  background: var(--red);
+  color: var(--white);
+}
+.case__steps h4 { font-size: 20px; margin-bottom: 8px; }
+.case__steps p { font-size: 17px; color: var(--muted); }
+
+.chips { display: flex; gap: 8px; margin-top: 16px; }
+.chips li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+.chips .chip--outline {
+  background: transparent;
+  border: 1px solid #cfcdc9;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.case__results { display: flex; gap: 48px; }
+.case__results p { font-size: 14px; }
+.case__results strong {
+  display: block;
+  font-size: 36px;
+  color: var(--red);
+  line-height: 1.2;
+}
+
+blockquote {
+  margin: 12px 0 40px;
+  padding: 24px 28px;
+  border-radius: 12px;
+  background: var(--white);
+}
+blockquote p { font-size: 19px; color: var(--text) !important; margin-bottom: 12px; }
+blockquote cite { font-size: 14px; font-style: normal; color: var(--muted); }
+
+.case__actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.usps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 100px;
+}
+.usps li { padding-top: 24px; border-top: 2px solid var(--red); }
+.usps h3 { font-size: 20px; margin-bottom: 10px; }
+.usps p { font-size: 17px; color: var(--muted); }
+
+
+/* ---------- 13. FAQ ----------
+   <details> og <summary> åbner og lukker spørgsmålene uden JavaScript.
+   Plus/minus-ikonet laves med ::after og skifter, når [open] er sat */
+.faq {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 64px;
+}
+.faq__intro h2 {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+.faq__intro p:not(.eyebrow) { font-size: 17px; color: var(--muted); margin-bottom: 24px; }
+
+.faq__list { border-top: 1px solid var(--dark); }
+
+details { border-bottom: 1px solid var(--line); }
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0;
+  font-size: clamp(20px, 1.8vw, 26px);
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+
+/* Plus og minus tegnes med to streger (linear-gradient) i stedet for tegnene + og –.
+   Så sidder de præcis i midten af cirklen, uanset skrifttype */
+summary::after {
+  content: "";
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--red), var(--red)) center / 14px 2px no-repeat,   /* vandret streg */
+    linear-gradient(var(--red), var(--red)) center / 2px 14px no-repeat,   /* lodret streg */
+    var(--red-light);
+  transition: transform 0.3s ease;
+}
+/* Åben: kun den vandrette streg (minus) i hvid på rød baggrund */
+details[open] summary::after {
+  background:
+    linear-gradient(var(--white), var(--white)) center / 14px 2px no-repeat,
+    var(--red);
+  transform: rotate(180deg);
+}
+
+details p,
+details ul {
+  max-width: 860px;
+  font-size: 17px;
+  color: var(--muted);
+  padding-bottom: 28px;
+  animation: fade 0.35s ease;
+}
+details ul { margin-top: -16px; }
+details ul li::before { content: "– "; }
+
+
+/* ---------- 14. Kontakt ---------- */
+.contact__box {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 520px);
+  gap: 60px;
+  align-items: center;
+  padding: 72px;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--white);
+}
+.contact .eyebrow { color: var(--pink); }
+.contact h2 {
+  font-size: clamp(48px, 5.2vw, 75px);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 28px;
+}
+.contact__text p:last-child { font-size: 18px; max-width: 420px; }
+
+.contact__form {
+  display: grid;
+  gap: 18px;
+  padding: 36px;
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--text);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.contact__form label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d6d3cf;
+  border-radius: 8px;
+  font: 16px var(--font);
+  color: var(--text);
+}
+.contact__form textarea { resize: vertical; }
+.contact__form .btn { justify-self: start; }
+
+
+/* ---------- 15. Footer ---------- */
+.site-footer {
+  background: var(--dark);
+  color: var(--white);
+}
+.site-footer__top,
+.site-footer__bottom {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 80px var(--pad) 60px;
+}
+.site-footer__top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+/* Logoet er rødt i filen. filter gør det hvidt på den mørke baggrund */
+.site-footer__logo {
+  height: 44px;
+  width: auto;
+  margin-bottom: 24px;
+  filter: brightness(0) invert(1);
+}
+.site-footer p { font-size: 16px; }
+.site-footer h2 { font-size: 19px; margin-bottom: 14px; }
+.site-footer li { margin-bottom: 8px; }
+.site-footer nav a {
+  font-size: 16px;
+  text-decoration: none;
+}
+.site-footer nav a::before { content: "→ "; }
+.site-footer nav a:hover { text-decoration: underline; }
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.site-footer__bottom p { font-size: 12px; }
+.site-footer__study { opacity: 0.6; }
+.site-footer__social { display: flex; gap: 10px; }
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+
+/* ---------- 16. How we work-siden ---------- */
+
+/* Baggrundsbånd i fuld bredde (pink og grå) */
+.band--pink { background: #f8e9e8; }
+.band--grey { background: var(--grey-bg); }
+
+/* Fælles: radioknapper bag fanerne skjules visuelt */
+.disciplines input[type="radio"],
+.markets input[type="radio"],
+.steps input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hero */
+.hwp-hero {
+  display: grid;
+  grid-template-columns: 1fr 471px;
+  gap: 80px;
+  align-items: center;
+  padding-top: 110px;
+}
+.hwp-hero h1 {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 400;
+  line-height: 1.06;
+  margin-bottom: 28px;
+}
+.hwp-hero__lead {
+  max-width: 600px;
+  font-size: 21px;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+/* Billedet med en rød blok bagved, forskudt opad og til højre (::before) */
+.hwp-hero__image { position: relative; isolation: isolate; }
+.hwp-hero__image::before {
+  content: "";
+  position: absolute;
+  inset: -32px -40px 40px 40px;
+  background: var(--red);
+  z-index: -1;
+}
+.hwp-hero__image img { width: 100%; height: 412px; object-fit: cover; }
+
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+.jump-links a {
+  padding: 8px 18px;
+  border: 1px solid #cfcdc9;
+  border-radius: 999px;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.jump-links a:hover { background: var(--dark); color: var(--white); border-color: var(--dark); }
+
+/* Nøgletal i et gråt bånd */
+.hwp-numbers { background: var(--grey-bg); }
+.hwp-numbers .numbers__list { padding-top: 64px; padding-bottom: 64px; }
+.hwp-numbers strong { font-weight: 700; font-size: clamp(40px, 4.45vw, 64px); }
+.hwp-numbers li { font-size: 15px; }
+
+/* Store overskrifter i How we work-sektionerne */
+.disciplines .section__head h2,
+.markets .section__head h2,
+.steps .section__head h2 { font-size: clamp(32px, 3vw, 44px); }
+.steps .section__head h2 { max-width: none; }
+
+/* Fire discipliner */
+.disciplines__grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.disciplines__tabs { display: grid; gap: 12px; }
+.disciplines__tabs label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--grey-bg);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.disciplines__tabs label:hover { transform: translateX(4px); }
+.disciplines__tabs small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.num {
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--red-light);
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.discipline {
+  display: none;
+  grid-template-columns: 46% 1fr;
+  border: 16px solid var(--red);
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--grey-bg);
+}
+.discipline img { width: 100%; height: 100%; min-height: 446px; object-fit: cover; }
+.discipline__body { padding: 40px; }
+.discipline h3 { font-size: 30px; font-weight: 400; line-height: 1.2; margin-bottom: 20px; }
+.discipline p:not(.eyebrow) { font-size: 16px; color: var(--muted); }
+
+.arrow-list { margin-top: 24px; display: grid; gap: 10px; }
+.arrow-list li { font-size: 15px; }
+.arrow-list li::before { content: "→"; color: var(--red); margin-right: 12px; }
+
+/* Vis valgt disciplin og markér fanen */
+#d-plan:checked      ~ .disciplines__grid .discipline--plan,
+#d-sales:checked     ~ .disciplines__grid .discipline--sales,
+#d-marketing:checked ~ .disciplines__grid .discipline--marketing,
+#d-logistics:checked ~ .disciplines__grid .discipline--logistics {
+  display: grid;
+  animation: fade 0.4s ease;
+}
+#d-plan:checked      ~ .disciplines__grid label[for="d-plan"],
+#d-sales:checked     ~ .disciplines__grid label[for="d-sales"],
+#d-marketing:checked ~ .disciplines__grid label[for="d-marketing"],
+#d-logistics:checked ~ .disciplines__grid label[for="d-logistics"] {
+  background: var(--red);
+  color: var(--white);
+}
+#d-plan:checked      ~ .disciplines__grid label[for="d-plan"] small,
+#d-sales:checked     ~ .disciplines__grid label[for="d-sales"] small,
+#d-marketing:checked ~ .disciplines__grid label[for="d-marketing"] small,
+#d-logistics:checked ~ .disciplines__grid label[for="d-logistics"] small { color: var(--pink); }
+#d-plan:checked      ~ .disciplines__grid label[for="d-plan"] .num,
+#d-sales:checked     ~ .disciplines__grid label[for="d-sales"] .num,
+#d-marketing:checked ~ .disciplines__grid label[for="d-marketing"] .num,
+#d-logistics:checked ~ .disciplines__grid label[for="d-logistics"] .num { background: var(--white); }
+
+/* Små runde "chips" med kant (retailers, marketingkanaler m.m.) */
+.outline-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.outline-chips li {
+  padding: 6px 14px;
+  border: 1px solid #cfcdc9;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 14px;
+}
+
+/* Fire markeder */
+.markets .pills label { font-size: 15px; }
+.market {
+  display: none;
+  grid-template-columns: 1fr 45%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+}
+.market > img { width: 100%; height: 100%; object-fit: cover; background: var(--red); }
+.market__body { padding: 56px 48px; }
+.market h3 {
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--red);
+  margin-bottom: 24px;
+}
+.market__body > p:first-of-type { font-size: 17px; color: var(--muted); max-width: 560px; }
+.market__label {
+  margin-top: 24px;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.market__label + .outline-chips { margin-top: 10px; }
+
+.info-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0 36px;
+}
+.info-boxes div { padding: 16px 20px; border-radius: 12px; background: var(--grey-bg); }
+.info-boxes dt { font-size: 13px; text-transform: uppercase; color: var(--muted); }
+.info-boxes dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
+
+#m-dk:checked ~ .market--dk,
+#m-no:checked ~ .market--no,
+#m-se:checked ~ .market--se,
+#m-fi:checked ~ .market--fi {
+  display: grid;
+  animation: fade 0.4s ease;
+}
+#m-dk:checked ~ .section__head label[for="m-dk"],
+#m-no:checked ~ .section__head label[for="m-no"],
+#m-se:checked ~ .section__head label[for="m-se"],
+#m-fi:checked ~ .section__head label[for="m-fi"] {
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* Getting started: fire trin forbundet af en linje */
+.steps__nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 40px;
+}
+/* Den grå linje mellem cirklerne */
+.steps__nav::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--line);
+}
+/* Den røde streg, der vokser frem til det valgte trin.
+   Bredden skifter efter, hvilken radioknap der er :checked */
+.steps__nav::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 12.5%;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.5s ease;
+}
+#s2:checked ~ .steps__nav::after { width: 25%; }
+#s3:checked ~ .steps__nav::after { width: 50%; }
+#s4:checked ~ .steps__nav::after { width: 75%; }
+
+/* Trin man allerede har været igennem, får rød kant */
+#s2:checked ~ .steps__nav label[for="s1"] span,
+#s3:checked ~ .steps__nav label[for="s1"] span,
+#s3:checked ~ .steps__nav label[for="s2"] span,
+#s4:checked ~ .steps__nav label:not([for="s4"]) span { border-color: var(--red); }
+
+.steps__nav label {
+  z-index: 1;               /* cirklerne ligger oven på stregerne */
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  font-size: 17px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.steps__nav label span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--white);
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 700;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.step {
+  display: none;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 40px;
+  padding: 48px;
+  border-radius: var(--radius);
+  background: var(--white);
+  min-height: 300px;
+}
+.step h3 { font-size: 30px; font-weight: 400; margin-bottom: 16px; }
+.step p:not(.eyebrow) { font-size: 16px; color: var(--muted); }
+.step .eyebrow + p { color: var(--text); font-size: 15px; }
+
+.step__arrows { display: flex; gap: 12px; margin-top: 28px; }
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #cfcdc9;
+  font-size: 18px;
+  cursor: pointer;
+}
+.arrow--next { background: var(--red); border-color: var(--red); color: var(--white); }
+.arrow--off { opacity: 0.35; cursor: default; }
+
+#s1:checked ~ .step--1,
+#s2:checked ~ .step--2,
+#s3:checked ~ .step--3,
+#s4:checked ~ .step--4 {
+  display: grid;
+  animation: fade 0.4s ease;
+}
+#s1:checked ~ .steps__nav label[for="s1"],
+#s2:checked ~ .steps__nav label[for="s2"],
+#s3:checked ~ .steps__nav label[for="s3"],
+#s4:checked ~ .steps__nav label[for="s4"] { color: var(--text); font-weight: 700; }
+#s1:checked ~ .steps__nav label[for="s1"] span,
+#s2:checked ~ .steps__nav label[for="s2"] span,
+#s3:checked ~ .steps__nav label[for="s3"] span,
+#s4:checked ~ .steps__nav label[for="s4"] span {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+/* Ansvarlighed */
+.responsibility {
+  display: grid;
+  grid-template-columns: 593px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.responsibility img { width: 100%; height: 380px; object-fit: cover; border-radius: var(--radius); }
+.responsibility h2 { font-size: 30px; font-weight: 400; margin-bottom: 20px; }
+.responsibility p:not(.eyebrow) { font-size: 17px; color: var(--muted); max-width: 560px; }
+
+/* CTA: Let's play together */
+.cta__box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding: 80px;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--white);
+}
+.cta .eyebrow { color: var(--pink); }
+.cta h2 {
+  max-width: 520px;
+  font-size: clamp(44px, 4.45vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.cta__box p:last-child { max-width: 620px; font-size: 17px; }
+.cta__actions { display: grid; justify-items: center; gap: 18px; }
+.cta .link-arrow { font-weight: 400; color: var(--white); }
+
+/* How we work på mobil */
+@media (max-width: 1000px) {
+  .hwp-hero,
+  .disciplines__grid,
+  .discipline,
+  .market,
+  .step,
+  .responsibility { grid-template-columns: 1fr; }
+
+  .hwp-hero__image { margin: 32px 32px 0 0; }
+  .hwp-hero__image img { height: 300px; }
+
+  .discipline { border-width: 10px 0 0 0; }
+  .discipline img { min-height: 260px; }
+  .discipline__body,
+  .market__body { padding: 32px 24px; }
+
+  .market > img { height: 300px; }
+  .info-boxes { grid-template-columns: 1fr; }
+
+  .steps__nav label { font-size: 13px; text-align: center; }
+  .step { padding: 32px 24px; gap: 24px; }
+
+  .responsibility img { height: 260px; }
+  .cta__box { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
+  .cta__actions { justify-items: start; }
+}
+
+
+/* ---------- 17. Mobil ---------- */
+@media (max-width: 1000px) {
+  :root { --header-h: 72px; }
+
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .hero { padding-bottom: 32px; }
+
+  /* Burgermenu: checkboxen er skjult, label er de tre streger */
+  .nav-toggle__label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 0 var(--pad);
+    cursor: pointer;
+  }
+  .nav-toggle__label span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--white);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .site-header__logo img { height: 36px; }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 24px var(--pad) 32px;
+    background: var(--red);
+    /* Skjult, indtil checkboxen er markeret */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  .site-nav ul { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .nav-toggle:checked ~ .site-nav { visibility: visible; opacity: 1; transform: none; }
+
+  /* Stregerne bliver til et kryds */
+  .nav-toggle:checked + .nav-toggle__label span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle:checked + .nav-toggle__label span:nth-child(2) { opacity: 0; }
+  .nav-toggle:checked + .nav-toggle__label span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* Hero: tekst og billede under hinanden, stillbillede i stedet for film */
+  .hero { padding-top: 48px; }
+  .hero__text { max-width: none; }
+  .hero__media {
+    position: static;
+    width: 100%;
+    margin-top: 48px;
+  }
+  .hero__video,
+  .hero__pause { display: none; }
+  .hero__poster { display: block; }
+
+  .numbers__list { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+  .numbers__list li:nth-child(3) { padding-left: 0; border-left: 0; }
+
+  .iam__card { padding: 32px 24px; }
+  .iam__top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .iam__panel { grid-template-columns: 1fr; gap: 32px; }
+
+  .section__head { flex-direction: column; align-items: flex-start; }
+
+  .how__steps,
+  .usps { grid-template-columns: 1fr 1fr; }
+
+  .case { grid-template-columns: 1fr; }
+  .case__media img { min-height: 320px; }
+  .case__body { padding: 32px 24px; }
+  .case__facts { padding: 20px 24px; }
+
+  .faq { grid-template-columns: 1fr; gap: 32px; }
+
+  .contact__box { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .site-footer__top { grid-template-columns: 1fr 1fr; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .pills { flex-wrap: wrap; }
+  .pills label { padding: 8px 12px; font-size: 13px; }
+  .how__steps,
+  .usps,
+  .site-footer__top { grid-template-columns: 1fr; }
+  .case__results { gap: 28px; }
+  .case__facts { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+}
+
+
+/* ---------- 19. Detaljer, der gør siden mere "lækker" ---------- */
+
+/* 1. Heroen toner ind, når siden åbner.
+   Hvert element får samme animation, men starter lidt senere end det forrige */
+.hero__text > *,
+.hero__media,
+.hwp-hero__text > *,
+.hwp-hero__image {
+  animation: rise 0.8s ease both;
+}
+.hero__text > :nth-child(2),
+.hwp-hero__text > :nth-child(2) { animation-delay: 0.1s; }
+.hero__text > :nth-child(3),
+.hwp-hero__text > :nth-child(3) { animation-delay: 0.2s; }
+.hero__text > :nth-child(4),
+.hwp-hero__text > :nth-child(4) { animation-delay: 0.3s; }
+.hwp-hero__text > :nth-child(5) { animation-delay: 0.4s; }
+.hero__media,
+.hwp-hero__image { animation-delay: 0.35s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 2 og 3. Rød fremdriftsbjælke og skygge under menuen.
+   animation-timeline: scroll() kobler animationen til, hvor langt man har scrollet,
+   i stedet for til tiden. */
+@supports (animation-timeline: scroll()) {
+  /* Fremdriftsbjælken: en streg under menuen, der vokser fra 0 til 100 % bredde */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+    background: var(--red);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Skyggen: kommer frem i løbet af de første 150 px, man scroller */
+  .site-header {
+    animation: header-shadow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 150px;
+  }
+}
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes header-shadow {
+  from { box-shadow: none; }
+  to   { box-shadow: 0 6px 24px rgba(39, 39, 35, 0.15); }
+}
+
+/* 5. Markeret tekst i Makis rød */
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+
+/* ---------- 18. Reduceret bevægelse ----------
+   Brugere, der har slået animationer fra i deres styresystem,
+   får ingen bevægelse: ingen logo-karrusel, ingen fade og stillbillede i stedet for film */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; scroll-snap-type: none; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .logos__viewport { overflow-x: auto; }
+  .hero__video,
+  .hero__pause { display: none; }
+  .hero__poster { display: block; }
+}

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Studieprojekt: siden skal ikke vises i Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Maki A/S – Where toy brands find their way into the Nordics</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/maki-logo.svg" alt="Maki – til forsiden">
+    </a>
+
+    <!-- Burgermenu på mobil: en skjult checkbox styrer menuen med CSS -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle__label" aria-label="Åbn menu">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="site-nav" aria-label="Hovedmenu">
+      <ul>
+        <li><a href="how-we-work.html">How we work</a></li>
+        <li><a href="#cases">Brands</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="btn btn--white">Webshop</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section">
+      <div class="hero__text">
+        <p class="eyebrow">Since 1995 · Denmark · Norway · Sweden · Finland</p>
+        <h1>Where toy brands find their way into <strong>the Nordics.</strong></h1>
+        <p class="hero__lead">
+          Sales, marketing and logistics under one roof – with salespeople in all
+          four countries and a plan built around your brand.
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--red">Become a brand partner</a>
+          <a href="how-we-work.html" class="link-arrow">How we work</a>
+        </div>
+      </div>
+
+      <!-- Filmen i bladform. Uden lyd og i loop. På mobil vises stillbilledet -->
+      <div class="hero__media">
+        <video class="hero__video" id="heroVideo" autoplay muted loop playsinline
+               poster="assets/hero-poster.jpg"
+               aria-label="Brandfilm: fra brand til butikshylde i Norden">
+          <source src="assets/maki-film.mp4" type="video/mp4">
+        </video>
+        <img class="hero__poster" src="assets/hero-poster.jpg" alt="Barn der leger med legetøj">
+        <!-- Pauseknap (WCAG 2.2.2) -->
+        <button class="hero__pause" id="heroPause" type="button" aria-label="Sæt filmen på pause">
+          <span class="hero__pause-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ NØGLETAL ============ -->
+    <section class="numbers section" aria-labelledby="numbers-title">
+      <p class="eyebrow" id="numbers-title">Maki in numbers</p>
+      <ul class="numbers__list">
+        <li><strong>6,000+</strong> stores and webshops in the Nordics</li>
+        <li><strong>60+</strong> international brands</li>
+        <li><strong>30+</strong> years of experience, since 1995</li>
+        <li><strong>80+</strong> colleagues across the Nordics</li>
+      </ul>
+    </section>
+
+    <!-- ============ I AM A ... ============
+         Fanerne virker kun med CSS: tre radioknapper, og :checked viser det rigtige panel -->
+    <section class="iam section">
+      <div class="iam__card">
+        <input type="radio" name="iam" id="iam-brand" checked>
+        <input type="radio" name="iam" id="iam-retailer">
+        <input type="radio" name="iam" id="iam-candidate">
+
+        <div class="iam__top">
+          <span class="iam__label">I am a</span>
+          <div class="pills">
+            <label for="iam-brand">brand or supplier</label>
+            <label for="iam-retailer">retailer</label>
+            <label for="iam-candidate">candidate</label>
+          </div>
+        </div>
+
+        <div class="iam__panel iam__panel--brand">
+          <div>
+            <h2>Grow your brand in four markets – with one partner.</h2>
+            <p>Global favourite or first step into the Nordics: we build a plan around your brand and each market.</p>
+          </div>
+          <div class="iam__links">
+            <a href="how-we-work.html" class="card-link">How we work with brands</a>
+            <a href="#cases" class="card-link">See brand cases</a>
+            <a href="#contact" class="card-link card-link--red">Talk to our brand team</a>
+          </div>
+        </div>
+
+        <div class="iam__panel iam__panel--retailer">
+          <div>
+            <h2>Everything you need as a Maki customer.</h2>
+            <p>Order, register a claim or find a manual in our brand new customer portal – it all takes a minute.</p>
+          </div>
+          <div class="iam__links">
+            <a href="#" class="card-link card-link--red">Log in to webshop</a>
+            <a href="#" class="card-link">Become a customer</a>
+            <a href="#" class="card-link">Claims</a>
+            <a href="#" class="card-link">Manuals</a>
+          </div>
+        </div>
+
+        <div class="iam__panel iam__panel--candidate">
+          <div>
+            <h2>Work with the toys kids love.</h2>
+            <p>80+ colleagues in sales, marketing, logistics and everything in between.</p>
+          </div>
+          <div class="iam__links">
+            <a href="#" class="card-link card-link--red">See open positions</a>
+            <a href="#" class="card-link">Life at Maki</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGOER (kører rundt med CSS-animation) ============ -->
+    <section class="logos section" aria-label="Trusted by brands like">
+      <p class="eyebrow logos__title">Trusted by brands like</p>
+      <div class="logos__viewport">
+        <!-- Listen står to gange efter hinanden, så animationen kan køre i ring uden hop.
+             Den anden kopi er skjult for skærmlæsere -->
+        <ul class="logos__track">
+          <li><img src="assets/logo-barbie.png" alt="Barbie"></li>
+          <li><img src="assets/logo-paw-patrol.png" alt="Paw Patrol"></li>
+          <li><img src="assets/logo-schleich.png" alt="Schleich"></li>
+          <li><img src="assets/logo-furreal.png" alt="FurReal"></li>
+          <li><img src="assets/logo-vtech.png" alt="VTech"></li>
+          <li><img src="assets/logo-hot-wheels.png" alt="Hot Wheels"></li>
+          <li><img src="assets/logo-mattel-games.png" alt="Mattel Games"></li>
+          <li><img src="assets/logo-dr.png" alt="DR"></li>
+          <li><img src="assets/logo-smushmart.png" alt="SmushMart"></li>
+          <li><img src="assets/logo-mystery-squishy.png" alt="Mystery Squishy Dumpling"></li>
+
+          <li aria-hidden="true"><img src="assets/logo-barbie.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-paw-patrol.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-schleich.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-furreal.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-vtech.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-hot-wheels.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-mattel-games.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-dr.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-smushmart.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-mystery-squishy.png" alt=""></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW WE WORK ============ -->
+    <section class="how section section--dark" id="how-we-work">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2>From factory to the Nordic toy shelf.</h2>
+        </div>
+        <p class="section__intro">Every Nordic market is different. We adapt to your brand – and to each country.</p>
+      </div>
+
+      <ol class="how__steps">
+        <li>
+          <span class="how__label">01 · Plan</span>
+          <h3>A market plan for your brand</h3>
+          <p>Your brand manager maps assortment, pricing and timing for Denmark, Norway, Sweden and Finland.</p>
+        </li>
+        <li>
+          <span class="how__label">02 · Sales</span>
+          <h3>Into the right stores</h3>
+          <p>30+ salespeople across the Nordics bring you to chains, independent toy stores and webshops.</p>
+        </li>
+        <li>
+          <span class="how__label">03 · Marketing</span>
+          <h3>Seen where families shop</h3>
+          <p>One marketing team in Denmark plans launches and campaigns for all four markets.</p>
+        </li>
+        <li>
+          <span class="how__label">04 · Logistics</span>
+          <h3>On the shelf, on time</h3>
+          <p>Our own warehouse and AEO-certified customs handling deliver across the Nordics.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SEEN ON NORDIC SHELVES ============
+         Vandret scroll med scroll-snap (kun CSS) -->
+    <section class="shelves section">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow eyebrow--red">Maki in action</p>
+          <h2>Seen on Nordic shelves.</h2>
+        </div>
+        <p class="section__intro">Retailers across Denmark, Norway, Sweden and Finland share our brands every day. Tag @maki.nordic to be featured.</p>
+      </div>
+
+      <ul class="shelves__list">
+        <li><img loading="lazy" src="assets/shelf-1.jpg" alt="Lamaze-væggen i butik"><span class="tag">@buddyleg_haderslev</span></li>
+        <li><img loading="lazy" src="assets/shelf-2.jpg" alt="Tech Deck foran hylderne"><span class="tag">@maki.nordic</span></li>
+        <li><img loading="lazy" src="assets/shelf-3.jpg" alt="Skip-Bo i butik"><span class="tag">@leksakspalatset</span></li>
+        <li><img loading="lazy" src="assets/shelf-4.jpg" alt="Zootopia-bamser"><span class="tag">@lekia.ludvika</span></li>
+        <li><img loading="lazy" src="assets/shelf-5.jpg" alt="Decoden Magic i butik"><span class="tag">@brdanmark</span></li>
+        <li><img loading="lazy" src="assets/shelf-6.jpg" alt="Baby Paws"><span class="tag">@lekia.ludvika</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ CASES (Growing / Global brand) ============
+         Samme CSS-faneteknik som I am a -->
+    <section class="cases section" id="cases">
+      <input type="radio" name="case" id="case-growing" checked>
+      <input type="radio" name="case" id="case-global">
+
+      <div class="section__head section__head--bottom">
+        <div>
+          <p class="eyebrow eyebrow--red">Big or small – same focus</p>
+          <h2>Two brands. Two very different journeys into the Nordics.</h2>
+          <p class="section__intro">Whether you are a global name or new in Europe, you get a team that knows your brand and each Nordic market.</p>
+        </div>
+        <div class="pills">
+          <label for="case-growing">Growing brand</label>
+          <label for="case-global">Global brand</label>
+        </div>
+      </div>
+
+      <!-- Case 1: Momiji -->
+      <article class="case case--growing">
+        <div class="case__media">
+          <img loading="lazy" src="assets/case-momiji.jpg" alt="Momiji-figurer på træstubbe i græsset">
+          <span class="badge">Growing brand</span>
+          <dl class="case__facts">
+            <div><dt>Brand</dt><dd>Momiji</dd></div>
+            <div><dt>From</dt><dd>United Kingdom</dd></div>
+            <div><dt>With Maki since</dt><dd>2026</dd></div>
+          </dl>
+        </div>
+        <div class="case__body">
+          <h3>Momiji: from zero Nordic stores to the shelf in four countries.</h3>
+          <ol class="case__steps">
+            <li>
+              <h4>The challenge</h4>
+              <p>Brand new in the Nordics. No stores, no awareness among Nordic buyers and no local partner.</p>
+            </li>
+            <li>
+              <h4>What we did</h4>
+              <p>Our brand manager made a launch plan, our salespeople took Momiji to selected toy stores and webshops, and our warehouse in Hørning handled customs and delivery.</p>
+              <ul class="chips">
+                <li>Sales</li><li class="chip--outline">Marketing</li><li>Logistics</li>
+              </ul>
+            </li>
+            <li>
+              <h4>The result</h4>
+              <div class="case__results">
+                <p><strong>120</strong> stores in the first year</p>
+                <p><strong>4</strong> Nordic markets</p>
+              </div>
+            </li>
+          </ol>
+          <blockquote>
+            <p>“Maki gave us one plan for four markets – and a team that treats a new brand like a big one.”</p>
+            <cite>Export Manager, Momiji</cite>
+          </blockquote>
+          <div class="case__actions">
+            <a href="#" class="btn btn--dark">Read the full story</a>
+            <a href="#contact" class="link-arrow link-arrow--red">New in the Nordics? Talk to us</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 2: Barbie -->
+      <article class="case case--global">
+        <div class="case__media">
+          <img loading="lazy" src="assets/case-barbie.jpg" alt="Barbie-opstilling i butik">
+          <span class="badge">Global brand</span>
+          <dl class="case__facts">
+            <div><dt>Brand</dt><dd>Barbie</dd></div>
+            <div><dt>From</dt><dd>USA</dd></div>
+            <div><dt>With Maki since</dt><dd>2012</dd></div>
+          </dl>
+        </div>
+        <div class="case__body">
+          <h3>One campaign. More traffic in 71 K-Citymarket stores.</h3>
+          <ol class="case__steps">
+            <li>
+              <h4>The challenge</h4>
+              <p>A global brand wanted more families in store during a key season in Finland.</p>
+            </li>
+            <li>
+              <h4>What we did</h4>
+              <p>Our marketing team in Denmark built the campaign, texts were checked in Finland, and our salespeople set it up with K-Citymarket – in store and on social media.</p>
+              <ul class="chips">
+                <li>Sales</li><li>Marketing</li><li>Logistics</li>
+              </ul>
+            </li>
+            <li>
+              <h4>The result</h4>
+              <div class="case__results">
+                <p><strong>71</strong> K-Citymarket stores</p>
+                <p><strong>67K</strong> organic views, 511 comments</p>
+              </div>
+            </li>
+          </ol>
+          <blockquote>
+            <p>“The campaign was built in Denmark, but it felt local in every Finnish store.”</p>
+            <cite>Brand Manager Nordics, Barbie</cite>
+          </blockquote>
+          <div class="case__actions">
+            <a href="#" class="btn btn--dark">Read the full story</a>
+            <a href="#contact" class="link-arrow link-arrow--red">Grow your brand with us</a>
+          </div>
+        </div>
+      </article>
+
+      <ul class="usps">
+        <li><h3>Your own brand manager</h3><p>One person who knows your brand – for small and big partners alike.</p></li>
+        <li><h3>A plan per market</h3><p>Denmark, Norway, Sweden and Finland are four markets – not one.</p></li>
+        <li><h3>A few brands, real focus</h3><p>We work with 60+ brands, not hundreds – so each one gets attention.</p></li>
+      </ul>
+    </section>
+
+    <!-- ============ FAQ ============
+         <details> åbner og lukker uden JavaScript.
+         name="faq" gør, at kun ét spørgsmål er åbent ad gangen -->
+    <section class="faq section" id="faq">
+      <div class="faq__intro">
+        <p class="eyebrow eyebrow--red">Before you get in touch</p>
+        <h2>Questions brands ask us.</h2>
+        <p>Can't find your answer? Write to our brand team – you'll hear from a person, not a ticket system.</p>
+        <a href="#contact" class="link-arrow link-arrow--red">Ask our brand team</a>
+      </div>
+
+      <div class="faq__list">
+        <details name="faq" open>
+          <summary>Is my brand too small for Maki?</summary>
+          <p>No. We work with global names and with brands taking their first step into the Nordics. What matters is that we believe in the brand – then it gets its own plan and its own brand manager.</p>
+        </details>
+        <details name="faq">
+          <summary>Which countries do you cover?</summary>
+          <p>All four Nordic markets. Marketing and logistics are run from our head office in Denmark, with salespeople in each country:</p>
+          <ul>
+            <li>Denmark – head office in Hørning</li>
+            <li>Norway – Sandefjord</li>
+            <li>Sweden – Malmö</li>
+            <li>Finland – Espoo</li>
+          </ul>
+        </details>
+        <details name="faq">
+          <summary>Do you handle logistics and customs?</summary>
+          <p>Yes. We store, handle customs and deliver to stores across the Nordics. Maki is AEO-certified, so goods move faster through customs.</p>
+        </details>
+        <details name="faq">
+          <summary>Which stores will my brand be sold in?</summary>
+          <p>We reach 6,000+ stores and webshops – from chains like Salling Group, ICA, Lekekassen and Prisma to independent toy stores. Together we choose the right ones for your brand in each country.</p>
+        </details>
+        <details name="faq">
+          <summary>Do you work exclusively with your brands?</summary>
+          <p>Most of our agreements cover all four Nordic countries, so one partner takes care of your brand across the region. We agree the details with each brand.</p>
+        </details>
+        <details name="faq">
+          <summary>What happens after I contact you?</summary>
+          <p>Someone from our brand team replies within 2 working days. Then we meet, look at your brand together and sketch a first plan for the Nordics.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="contact section" id="contact">
+      <div class="contact__box">
+        <div class="contact__text">
+          <p class="eyebrow">New suppliers</p>
+          <h2>Let's play together.</h2>
+          <p>Tell us about your brand. Our brand team reads every request and gets back to you.</p>
+        </div>
+
+        <form class="contact__form" action="#" method="post">
+          <div class="form-row">
+            <label>Name<input type="text" name="name" autocomplete="name" required></label>
+            <label>Company / brand<input type="text" name="company" autocomplete="organization"></label>
+          </div>
+          <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+          <label>About your brand<textarea name="message" rows="4"></textarea></label>
+          <button type="submit" class="btn btn--red">Send to our brand team</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="site-footer__top">
+      <div class="site-footer__address">
+        <img loading="lazy" src="assets/maki-logo.svg" alt="Maki" class="site-footer__logo">
+        <p>Maki A/S<br>Nydamsvej 21, 8362 Hørning<br>CVR 18722399</p>
+      </div>
+      <nav aria-label="For brands">
+        <h2>For brands</h2>
+        <ul><li><a href="how-we-work.html">How we work</a></li><li><a href="#cases">Brand cases</a></li><li><a href="#contact">New suppliers</a></li></ul>
+      </nav>
+      <nav aria-label="Support">
+        <h2>Support</h2>
+        <ul><li><a href="#">Become a customer</a></li><li><a href="#">Claims</a></li><li><a href="#">Manuals</a></li></ul>
+      </nav>
+      <nav aria-label="Information">
+        <h2>Information</h2>
+        <ul><li><a href="#">About</a></li><li><a href="#">Jobs</a></li><li><a href="#">Privacy &amp; cookies</a></li></ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>AEO-certified · UN Global Compact since 2022</p>
+      <p class="site-footer__study">Studieprojekt – ikke Makis officielle hjemmeside</p>
+      <div class="site-footer__social">
+        <a href="#" aria-label="Maki på LinkedIn">in</a>
+        <a href="#" aria-label="Maki på Instagram">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
