@@ -1,5 +1,3 @@
-
-
 /* ---------- 1. Variabler ---------- */
 :root {
   /* Farver fra Figma / designmanualen */
@@ -70,20 +68,21 @@ html {
   scroll-padding-top: var(--header-h);
 }
 
-/* Scroll-drevet animation: hver sektion toner ind og glider let op,
+/* Scroll-drevet animation: hver sektion toner ind,
    når den kommer ind i skærmen. Det er ren CSS (animation-timeline).
    Browsere uden understøttelse viser bare sektionerne normalt. */
 @supports (animation-timeline: view()) {
   .section:not(.hero):not(.hwp-hero) {
     animation: reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 45%;
+    animation-range: entry 0% entry 35%;
   }
 }
 
+/* Kun opacity (ingen bevægelse), så indholdet ikke flytter sig, mens man scroller */
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(40px); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 
