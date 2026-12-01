@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Studieprojekt: siden skal ikke vises i Google -->
+  <meta name="description" content="Maki is a Nordic toy distributor. Sales, marketing and logistics under one roof for toy brands entering Denmark, Norway, Sweden and Finland.">
   <meta name="robots" content="noindex, nofollow">
   <title>Maki A/S – Where toy brands find their way into the Nordics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +16,7 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header">
     <a href="index.html" class="site-header__logo">
-      <img src="assets/maki-logo.svg" alt="Maki – til forsiden">
+      <img src="assets/maki-logo.svg" alt="Maki – til forsiden" width="139" height="49">
     </a>
 
     <!-- Burgermenu på mobil: en skjult checkbox styrer menuen med CSS -->
@@ -58,9 +59,9 @@
         <video class="hero__video" id="heroVideo" autoplay muted loop playsinline
                poster="assets/hero-poster.jpg"
                aria-label="Brandfilm: fra brand til butikshylde i Norden">
-          <source src="assets/maki-film.mp4" type="video/mp4">
+          <source src="assets/maki-film.mp4" type="video/mp4" media="(min-width: 1001px)">
         </video>
-        <img class="hero__poster" src="assets/hero-poster.jpg" alt="Barn der leger med legetøj">
+        <img class="hero__poster" fetchpriority="high" src="assets/hero-poster.jpg" alt="Barn der leger med legetøj" width="380" height="443">
         <!-- Pauseknap (WCAG 2.2.2) -->
         <button class="hero__pause" id="heroPause" type="button" aria-label="Sæt filmen på pause">
           <span class="hero__pause-icon" aria-hidden="true"></span>
@@ -141,27 +142,27 @@
         <!-- Listen står to gange efter hinanden, så animationen kan køre i ring uden hop.
              Den anden kopi er skjult for skærmlæsere -->
         <ul class="logos__track">
-          <li><img src="assets/logo-barbie.png" alt="Barbie"></li>
-          <li><img src="assets/logo-paw-patrol.png" alt="Paw Patrol"></li>
-          <li><img src="assets/logo-schleich.png" alt="Schleich"></li>
-          <li><img src="assets/logo-furreal.png" alt="FurReal"></li>
-          <li><img src="assets/logo-vtech.png" alt="VTech"></li>
-          <li><img src="assets/logo-hot-wheels.png" alt="Hot Wheels"></li>
-          <li><img src="assets/logo-mattel-games.png" alt="Mattel Games"></li>
-          <li><img src="assets/logo-dr.png" alt="DR"></li>
-          <li><img src="assets/logo-smushmart.png" alt="SmushMart"></li>
-          <li><img src="assets/logo-mystery-squishy.png" alt="Mystery Squishy Dumpling"></li>
+          <li><img src="assets/logo-barbie.png" alt="Barbie" width="109" height="52"></li>
+          <li><img src="assets/logo-paw-patrol.png" alt="Paw Patrol" width="81" height="63"></li>
+          <li><img src="assets/logo-schleich.png" alt="Schleich" width="144" height="52"></li>
+          <li><img src="assets/logo-furreal.png" alt="FurReal" width="114" height="48"></li>
+          <li><img src="assets/logo-vtech.png" alt="VTech" width="85" height="60"></li>
+          <li><img src="assets/logo-hot-wheels.png" alt="Hot Wheels" width="150" height="41"></li>
+          <li><img src="assets/logo-mattel-games.png" alt="Mattel Games" width="60" height="63"></li>
+          <li><img src="assets/logo-dr.png" alt="DR" width="132" height="37"></li>
+          <li><img src="assets/logo-smushmart.png" alt="SmushMart" width="141" height="45"></li>
+          <li><img src="assets/logo-mystery-squishy.png" alt="Mystery Squishy Dumpling" width="103" height="60"></li>
 
-          <li aria-hidden="true"><img src="assets/logo-barbie.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-paw-patrol.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-schleich.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-furreal.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-vtech.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-hot-wheels.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-mattel-games.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-dr.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-smushmart.png" alt=""></li>
-          <li aria-hidden="true"><img src="assets/logo-mystery-squishy.png" alt=""></li>
+          <li aria-hidden="true"><img src="assets/logo-barbie.png" alt="" width="109" height="52"></li>
+          <li aria-hidden="true"><img src="assets/logo-paw-patrol.png" alt="" width="81" height="63"></li>
+          <li aria-hidden="true"><img src="assets/logo-schleich.png" alt="" width="144" height="52"></li>
+          <li aria-hidden="true"><img src="assets/logo-furreal.png" alt="" width="114" height="48"></li>
+          <li aria-hidden="true"><img src="assets/logo-vtech.png" alt="" width="85" height="60"></li>
+          <li aria-hidden="true"><img src="assets/logo-hot-wheels.png" alt="" width="150" height="41"></li>
+          <li aria-hidden="true"><img src="assets/logo-mattel-games.png" alt="" width="60" height="63"></li>
+          <li aria-hidden="true"><img src="assets/logo-dr.png" alt="" width="132" height="37"></li>
+          <li aria-hidden="true"><img src="assets/logo-smushmart.png" alt="" width="141" height="45"></li>
+          <li aria-hidden="true"><img src="assets/logo-mystery-squishy.png" alt="" width="103" height="60"></li>
         </ul>
       </div>
     </section>
@@ -212,12 +213,12 @@
       </div>
 
       <ul class="shelves__list">
-        <li><img loading="lazy" src="assets/shelf-1.jpg" alt="Lamaze-væggen i butik"><span class="tag">@buddyleg_haderslev</span></li>
-        <li><img loading="lazy" src="assets/shelf-2.jpg" alt="Tech Deck foran hylderne"><span class="tag">@maki.nordic</span></li>
-        <li><img loading="lazy" src="assets/shelf-3.jpg" alt="Skip-Bo i butik"><span class="tag">@leksakspalatset</span></li>
-        <li><img loading="lazy" src="assets/shelf-4.jpg" alt="Zootopia-bamser"><span class="tag">@lekia.ludvika</span></li>
-        <li><img loading="lazy" src="assets/shelf-5.jpg" alt="Decoden Magic i butik"><span class="tag">@brdanmark</span></li>
-        <li><img loading="lazy" src="assets/shelf-6.jpg" alt="Baby Paws"><span class="tag">@lekia.ludvika</span></li>
+        <li><img loading="lazy" src="assets/shelf-1.jpg" alt="Lamaze-væggen i butik" width="290" height="362"><span class="tag">@buddyleg_haderslev</span></li>
+        <li><img loading="lazy" src="assets/shelf-2.jpg" alt="Tech Deck foran hylderne" width="290" height="362"><span class="tag">@maki.nordic</span></li>
+        <li><img loading="lazy" src="assets/shelf-3.jpg" alt="Skip-Bo i butik" width="290" height="362"><span class="tag">@leksakspalatset</span></li>
+        <li><img loading="lazy" src="assets/shelf-4.jpg" alt="Zootopia-bamser" width="290" height="362"><span class="tag">@lekia.ludvika</span></li>
+        <li><img loading="lazy" src="assets/shelf-5.jpg" alt="Decoden Magic i butik" width="290" height="362"><span class="tag">@brdanmark</span></li>
+        <li><img loading="lazy" src="assets/shelf-6.jpg" alt="Baby Paws" width="290" height="362"><span class="tag">@lekia.ludvika</span></li>
       </ul>
     </section>
 
@@ -242,7 +243,7 @@
       <!-- Case 1: Momiji -->
       <article class="case case--growing">
         <div class="case__media">
-          <img loading="lazy" src="assets/case-momiji.jpg" alt="Momiji-figurer på træstubbe i græsset">
+          <img loading="lazy" src="assets/case-momiji.jpg" alt="Momiji-figurer på træstubbe i græsset" width="601" height="698">
           <span class="badge">Growing brand</span>
           <dl class="case__facts">
             <div><dt>Brand</dt><dd>Momiji</dd></div>
@@ -286,7 +287,7 @@
       <!-- Case 2: Barbie -->
       <article class="case case--global">
         <div class="case__media">
-          <img loading="lazy" src="assets/case-barbie.jpg" alt="Barbie-opstilling i butik">
+          <img loading="lazy" src="assets/case-barbie.jpg" alt="Barbie-opstilling i butik" width="601" height="748">
           <span class="badge">Global brand</span>
           <dl class="case__facts">
             <div><dt>Brand</dt><dd>Barbie</dd></div>
@@ -406,7 +407,7 @@
   <footer class="site-footer">
     <div class="site-footer__top">
       <div class="site-footer__address">
-        <img loading="lazy" src="assets/maki-logo.svg" alt="Maki" class="site-footer__logo">
+        <img loading="lazy" src="assets/maki-logo.svg" alt="Maki" class="site-footer__logo" width="139" height="49">
         <p>Maki A/S<br>Nydamsvej 21, 8362 Hørning<br>CVR 18722399</p>
       </div>
       <nav aria-label="For brands">
